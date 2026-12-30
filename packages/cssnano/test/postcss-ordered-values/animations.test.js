@@ -321,6 +321,16 @@ describe('Keyframes name that is also a longhand keyword', () => {
   );
 
   test(
+    'keeps `1s auto`, where moving auto first would make it the duration and 1s the delay',
+    passthroughCSS('a{animation:1s auto infinite}')
+  );
+
+  test(
+    'still orders a string name "auto", which is not a duration',
+    processCSS('a{animation:1s "auto"}', 'a{animation:"auto" 1s}')
+  );
+
+  test(
     'still orders a second `none`, which equals the fill mode it competes with',
     processCSS('a{animation:none 1s none}', 'a{animation:none 1s none}')
   );

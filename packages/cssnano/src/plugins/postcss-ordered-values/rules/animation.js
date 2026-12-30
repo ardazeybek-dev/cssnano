@@ -88,6 +88,8 @@ const stateConditions = [
 ];
 /**
  * A name `none` swaps harmlessly only with a fill mode that is also `none`.
+ * A name `auto` in front of the times would become the duration, and the
+ * first time the delay (CSS Animations 2).
  *
  * @param {import('../lib/tokenize.js').Term | undefined} term
  * @param {import('../lib/tokenize.js').Term | undefined} fillMode
@@ -99,7 +101,10 @@ function isShadowedName(term, fillMode) {
   if (value === 'none') {
     return fillMode !== undefined && name(fillMode) !== 'none';
   }
-  return stateConditions.some(({ delegate }) => delegate(value, term));
+  return (
+    value === 'auto' ||
+    stateConditions.some(({ delegate }) => delegate(value, term))
+  );
 }
 
 /**
